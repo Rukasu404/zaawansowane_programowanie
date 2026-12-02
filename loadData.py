@@ -1,7 +1,5 @@
-"""Tworzy schemat bazy i ładuje dane z plików CSV.
-
+"""
 Uruchomienie:  python load_data.py
-Skrypt można odpalać wielokrotnie - za każdym razem odtwarza bazę od zera.
 """
 import csv
 from pathlib import Path
@@ -21,12 +19,10 @@ def read_csv(filename):
 
 
 def to_int_or_none(value):
-    """Puste pola w CSV (np. brakujące tmdbId) zamieniamy na NULL."""
     return int(value) if value not in ("", None) else None
 
 
 def bulk_insert(session, model, rows):
-    """Wstawia wiersze paczkami, żeby nie trzymać wszystkiego w pamięci."""
     batch = []
     count = 0
     for row in rows:
@@ -42,11 +38,11 @@ def bulk_insert(session, model, rows):
 
 
 def main():
-    # 1. schemat: usuń stare tabele i utwórz nowe na podstawie modeli
+    # usuń stare tabele i utwórz nowe na podstawie modeli
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
 
-    # 2. dane (kolejność ma znaczenie: najpierw movies, bo reszta ma FK do niej)
+    # moveis pierwsze  musi byc
     with SessionLocal() as session:
         n = bulk_insert(
             session,

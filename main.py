@@ -8,7 +8,6 @@ from schemas import LinkOut, MovieOut, RatingOut, TagOut
 
 app = FastAPI()
 
-
 @app.get("/")
 def hello():
     return {"hello": "world"}
